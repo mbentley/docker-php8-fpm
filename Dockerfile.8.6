@@ -1,0 +1,25 @@
+# rebased/repackaged base image that only updates existing packages
+#FROM mbentley/alpine:latest
+FROM mbentley/alpine:edge
+LABEL maintainer="Matt Bentley <mbentley@mbentley.net>"
+
+# install typical php packages and then additional packages
+# note: php86 packages are currently only available in the edge/testing repository
+RUN apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing bash bind-tools imagemagick imagemagick-svg openssl php86 php86-bcmath php86-bz2 php86-ctype php86-curl php86-exif php86-fileinfo php86-gd php86-fpm php86-ftp php86-gettext php86-gmp php86-iconv php86-intl php86-imap php86-json php86-ldap php86-mbstring php86-mysqli php86-pecl-apcu php86-pecl-igbinary php86-pecl-imagick php86-pecl-memcached php86-pecl-redis php86-pecl-smbclient php86-pdo php86-pdo_mysql php86-pdo_pgsql php86-phar php86-pgsql php86-pcntl php86-posix php86-simplexml php86-sodium php86-sysvsem php86-xml php86-xmlreader php86-xmlwriter php86-zip ssmtp wget whois &&\
+  (deluser "$(grep ':33:' /etc/passwd | awk -F ':' '{print $1}')" || true) &&\
+  (delgroup "$(grep '^www-data:' /etc/group | awk -F ':' '{print $1}')" || true) &&\
+  mkdir /var/www &&\
+  addgroup -g 33 www-data &&\
+  adduser -D -u 33 -G www-data -s /sbin/nologin -H -h /var/www www-data &&\
+  chown -R www-data:www-data /var/www &&\
+  ln -sf /usr/bin/php86 /usr/bin/php &&\
+  echo 'include=/etc/php86/php-fpm.d/www.inc' >> /etc/php86/php-fpm.d/www.conf
+
+# add entrypoint script
+COPY entrypoint.sh /entrypoint.sh
+
+# add logging config
+COPY logging.conf /etc/php86/php-fpm.d/logging.conf
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["/usr/sbin/php-fpm86","-F","--fpm-config","/etc/php86/php-fpm.conf"]
