@@ -1,7 +1,7 @@
 # mbentley/php8-fpm
 
 docker image for php8-fpm
-based off of alpine:edge (8.6, alpine:latest (8.2 - 8.5), alpine:3.16 (8.0), alpine 3.19 (8.1)
+based off of `mbentley/alpine` (see the tables below for the version each tag uses)
 
 To pull this image:
 `docker pull mbentley/php8-fpm`
@@ -11,18 +11,18 @@ Example usage:
 
 ## Tags
 
-* `latest` - `8.6` - php8.6
-* `8.5` - php8.5
-* `8.4` - php8.4
-* `8.3` - php8.3
-* `8.2` - php8.2
+| Tags | PHP Version | Alpine Image | Supported? |
+| :--- | :---------- | :----------- | :--------- |
+| `latest`, `8.6` | 8.6 | `mbentley/alpine:edge` | ✅ Yes |
+| `8.5` | 8.5 | `mbentley/alpine:latest` | ✅ Yes |
+| `8.4` | 8.4 | `mbentley/alpine:latest` | ✅ Yes |
+| `8.3` | 8.3 | `mbentley/alpine:latest` | ✅ Yes |
+| --- | --- | --- | --- |
+| `8.2` | 8.2 | `mbentley/alpine:3.22` | ❌ No |
+| `8.1` | 8.1 | `mbentley/alpine:3.19` | ❌ No |
+| `8.0` | 8.0 | `mbentley/alpine:3.16` | ❌ No |
 
-### Archived Tags
-
-These no longer receive updates or regular rebuilds but the tag(s) may still be available on Docker Hub:
-
-* `8.1` - php8.1
-* `8.0` - php8.0
+Unsupported tags no longer receive updates or regular rebuilds but may still be available on Docker Hub.
 
 ## Environment Variables
 
